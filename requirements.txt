@@ -1,0 +1,8 @@
+# Python 3.10+
+# Compatible ranges are used where exact pins could break on new Python releases.
+google-genai>=1.0,<4.0
+python-dotenv>=1.0,<2.0
+streamlit>=1.30,<2.0
+matplotlib>=3.7,<4.0
+python-pptx>=1.0,<2.0
+pytest>=7.4,<10.0

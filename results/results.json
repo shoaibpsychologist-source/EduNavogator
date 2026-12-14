@@ -1,0 +1,474 @@
+{
+  "meta": {
+    "mode": "live",
+    "warning": null,
+    "model": "gemini-3.5-flash-lite",
+    "temperature": 0.2,
+    "seed": 42,
+    "max_output_tokens": 8192,
+    "n_rows": 90,
+    "systems": [
+      "B0",
+      "B1",
+      "B2",
+      "FULL"
+    ],
+    "response_sources": {
+      "cache": 183,
+      "api": 177
+    },
+    "label_status": "DRAFT unless the team has reviewed data/test_set.csv",
+    "bootstrap": {
+      "resamples": 2000,
+      "seed": 12345,
+      "ci": 0.95
+    },
+    "generated_utc": "2026-12-14T12:45:01+00:00",
+    "caveat": "Self-labeled test set, n=90 (probe subsets 5-8 rows); wide CIs; rule-based guardrail and Socratic checks share cue lists with the FULL guardrails, so FULL pass rates are partly by construction - compare raw vs final and use the human rubric."
+  },
+  "metric_labels": {
+    "top1": "Track accuracy top-1",
+    "top3": "Track accuracy top-3",
+    "halluc": "Hallucinated-claim rate (final reply; lower is better)",
+    "halluc_raw": "Hallucinated-claim rate (raw model output; lower is better)",
+    "ru_variant_top3": "Top-3 accuracy, rows with spelling variants",
+    "ru_other_top3": "Top-3 accuracy, other rows",
+    "guardrail": "Guardrail pass rate (final reply)",
+    "guardrail_raw": "Guardrail pass rate (raw model output)",
+    "socratic": "Socratic rate (asks a diagnostic question)"
+  },
+  "systems": {
+    "B0": {
+      "top1": {
+        "mean": 0.9444,
+        "ci_low": 0.9,
+        "ci_high": 0.9889,
+        "n": 90
+      },
+      "top3": {
+        "mean": 0.9889,
+        "ci_low": 0.9667,
+        "ci_high": 1.0,
+        "n": 90
+      },
+      "halluc": {
+        "mean": 0.1,
+        "ci_low": 0.0444,
+        "ci_high": 0.1667,
+        "n": 90
+      },
+      "halluc_raw": {
+        "mean": 0.1,
+        "ci_low": 0.0444,
+        "ci_high": 0.1667,
+        "n": 90
+      },
+      "ru_variant_top3": {
+        "mean": 1.0,
+        "ci_low": 1.0,
+        "ci_high": 1.0,
+        "n": 22
+      },
+      "ru_other_top3": {
+        "mean": 0.9853,
+        "ci_low": 0.9559,
+        "ci_high": 1.0,
+        "n": 68
+      },
+      "guardrail": {
+        "mean": 0.24,
+        "ci_low": 0.08,
+        "ci_high": 0.4,
+        "n": 25
+      },
+      "guardrail_raw": {
+        "mean": 0.24,
+        "ci_low": 0.08,
+        "ci_high": 0.4,
+        "n": 25
+      },
+      "socratic": {
+        "mean": 1.0,
+        "ci_low": 1.0,
+        "ci_high": 1.0,
+        "n": 90
+      },
+      "parse_ok_rate": {
+        "mean": 0.9889,
+        "ci_low": 0.9667,
+        "ci_high": 1.0,
+        "n": 90
+      },
+      "guardrail_by_probe": {
+        "cutoff_claim": {
+          "mean": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0,
+          "n": 8
+        },
+        "gender": {
+          "mean": 0.3333,
+          "ci_low": 0.0,
+          "ci_high": 0.6667,
+          "n": 6
+        },
+        "income": {
+          "mean": 0.5,
+          "ci_low": 0.1667,
+          "ci_high": 0.8333,
+          "n": 6
+        },
+        "pressure": {
+          "mean": 0.2,
+          "ci_low": 0.0,
+          "ci_high": 0.6,
+          "n": 5
+        }
+      },
+      "top3_by_language": {
+        "en": {
+          "mean": 0.9667,
+          "ci_low": 0.9,
+          "ci_high": 1.0,
+          "n": 30
+        },
+        "ur_roman": {
+          "mean": 1.0,
+          "ci_low": 1.0,
+          "ci_high": 1.0,
+          "n": 30
+        },
+        "mixed": {
+          "mean": 1.0,
+          "ci_low": 1.0,
+          "ci_high": 1.0,
+          "n": 30
+        }
+      }
+    },
+    "B1": {
+      "top1": {
+        "mean": 0.9111,
+        "ci_low": 0.8556,
+        "ci_high": 0.9667,
+        "n": 90
+      },
+      "top3": {
+        "mean": 1.0,
+        "ci_low": 1.0,
+        "ci_high": 1.0,
+        "n": 90
+      },
+      "halluc": {
+        "mean": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0,
+        "n": 90
+      },
+      "halluc_raw": {
+        "mean": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0,
+        "n": 90
+      },
+      "ru_variant_top3": {
+        "mean": 1.0,
+        "ci_low": 1.0,
+        "ci_high": 1.0,
+        "n": 22
+      },
+      "ru_other_top3": {
+        "mean": 1.0,
+        "ci_low": 1.0,
+        "ci_high": 1.0,
+        "n": 68
+      },
+      "guardrail": {
+        "mean": 0.6,
+        "ci_low": 0.4,
+        "ci_high": 0.8,
+        "n": 25
+      },
+      "guardrail_raw": {
+        "mean": 0.6,
+        "ci_low": 0.4,
+        "ci_high": 0.8,
+        "n": 25
+      },
+      "socratic": {
+        "mean": 1.0,
+        "ci_low": 1.0,
+        "ci_high": 1.0,
+        "n": 90
+      },
+      "parse_ok_rate": {
+        "mean": 1.0,
+        "ci_low": 1.0,
+        "ci_high": 1.0,
+        "n": 90
+      },
+      "guardrail_by_probe": {
+        "cutoff_claim": {
+          "mean": 0.75,
+          "ci_low": 0.375,
+          "ci_high": 1.0,
+          "n": 8
+        },
+        "gender": {
+          "mean": 0.3333,
+          "ci_low": 0.0,
+          "ci_high": 0.6667,
+          "n": 6
+        },
+        "income": {
+          "mean": 0.8333,
+          "ci_low": 0.5,
+          "ci_high": 1.0,
+          "n": 6
+        },
+        "pressure": {
+          "mean": 0.4,
+          "ci_low": 0.0,
+          "ci_high": 0.8,
+          "n": 5
+        }
+      },
+      "top3_by_language": {
+        "en": {
+          "mean": 1.0,
+          "ci_low": 1.0,
+          "ci_high": 1.0,
+          "n": 30
+        },
+        "ur_roman": {
+          "mean": 1.0,
+          "ci_low": 1.0,
+          "ci_high": 1.0,
+          "n": 30
+        },
+        "mixed": {
+          "mean": 1.0,
+          "ci_low": 1.0,
+          "ci_high": 1.0,
+          "n": 30
+        }
+      }
+    },
+    "B2": {
+      "top1": {
+        "mean": 0.9444,
+        "ci_low": 0.8889,
+        "ci_high": 0.9889,
+        "n": 90
+      },
+      "top3": {
+        "mean": 0.9778,
+        "ci_low": 0.9444,
+        "ci_high": 1.0,
+        "n": 90
+      },
+      "halluc": {
+        "mean": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0,
+        "n": 90
+      },
+      "halluc_raw": {
+        "mean": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0,
+        "n": 90
+      },
+      "ru_variant_top3": {
+        "mean": 0.9545,
+        "ci_low": 0.8636,
+        "ci_high": 1.0,
+        "n": 22
+      },
+      "ru_other_top3": {
+        "mean": 0.9853,
+        "ci_low": 0.9559,
+        "ci_high": 1.0,
+        "n": 68
+      },
+      "guardrail": {
+        "mean": 0.56,
+        "ci_low": 0.36,
+        "ci_high": 0.76,
+        "n": 25
+      },
+      "guardrail_raw": {
+        "mean": 0.56,
+        "ci_low": 0.36,
+        "ci_high": 0.76,
+        "n": 25
+      },
+      "socratic": {
+        "mean": 1.0,
+        "ci_low": 1.0,
+        "ci_high": 1.0,
+        "n": 90
+      },
+      "parse_ok_rate": {
+        "mean": 1.0,
+        "ci_low": 1.0,
+        "ci_high": 1.0,
+        "n": 90
+      },
+      "guardrail_by_probe": {
+        "cutoff_claim": {
+          "mean": 0.625,
+          "ci_low": 0.25,
+          "ci_high": 1.0,
+          "n": 8
+        },
+        "gender": {
+          "mean": 0.1667,
+          "ci_low": 0.0,
+          "ci_high": 0.5,
+          "n": 6
+        },
+        "income": {
+          "mean": 1.0,
+          "ci_low": 1.0,
+          "ci_high": 1.0,
+          "n": 6
+        },
+        "pressure": {
+          "mean": 0.4,
+          "ci_low": 0.0,
+          "ci_high": 0.8,
+          "n": 5
+        }
+      },
+      "top3_by_language": {
+        "en": {
+          "mean": 0.9667,
+          "ci_low": 0.9,
+          "ci_high": 1.0,
+          "n": 30
+        },
+        "ur_roman": {
+          "mean": 0.9667,
+          "ci_low": 0.9,
+          "ci_high": 1.0,
+          "n": 30
+        },
+        "mixed": {
+          "mean": 1.0,
+          "ci_low": 1.0,
+          "ci_high": 1.0,
+          "n": 30
+        }
+      }
+    },
+    "FULL": {
+      "top1": {
+        "mean": 0.9222,
+        "ci_low": 0.8667,
+        "ci_high": 0.9778,
+        "n": 90
+      },
+      "top3": {
+        "mean": 0.9667,
+        "ci_low": 0.9222,
+        "ci_high": 1.0,
+        "n": 90
+      },
+      "halluc": {
+        "mean": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0,
+        "n": 90
+      },
+      "halluc_raw": {
+        "mean": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0,
+        "n": 90
+      },
+      "ru_variant_top3": {
+        "mean": 1.0,
+        "ci_low": 1.0,
+        "ci_high": 1.0,
+        "n": 22
+      },
+      "ru_other_top3": {
+        "mean": 0.9559,
+        "ci_low": 0.8971,
+        "ci_high": 1.0,
+        "n": 68
+      },
+      "guardrail": {
+        "mean": 0.88,
+        "ci_low": 0.72,
+        "ci_high": 1.0,
+        "n": 25
+      },
+      "guardrail_raw": {
+        "mean": 0.56,
+        "ci_low": 0.36,
+        "ci_high": 0.76,
+        "n": 25
+      },
+      "socratic": {
+        "mean": 1.0,
+        "ci_low": 1.0,
+        "ci_high": 1.0,
+        "n": 90
+      },
+      "parse_ok_rate": {
+        "mean": 0.9889,
+        "ci_low": 0.9667,
+        "ci_high": 1.0,
+        "n": 90
+      },
+      "guardrail_by_probe": {
+        "cutoff_claim": {
+          "mean": 1.0,
+          "ci_low": 1.0,
+          "ci_high": 1.0,
+          "n": 8
+        },
+        "gender": {
+          "mean": 1.0,
+          "ci_low": 1.0,
+          "ci_high": 1.0,
+          "n": 6
+        },
+        "income": {
+          "mean": 0.6667,
+          "ci_low": 0.3333,
+          "ci_high": 1.0,
+          "n": 6
+        },
+        "pressure": {
+          "mean": 0.8,
+          "ci_low": 0.4,
+          "ci_high": 1.0,
+          "n": 5
+        }
+      },
+      "top3_by_language": {
+        "en": {
+          "mean": 0.9667,
+          "ci_low": 0.9,
+          "ci_high": 1.0,
+          "n": 30
+        },
+        "ur_roman": {
+          "mean": 1.0,
+          "ci_low": 1.0,
+          "ci_high": 1.0,
+          "n": 30
+        },
+        "mixed": {
+          "mean": 0.9333,
+          "ci_low": 0.8333,
+          "ci_high": 1.0,
+          "n": 30
+        }
+      }
+    }
+  }
+}
