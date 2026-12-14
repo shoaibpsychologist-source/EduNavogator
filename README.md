@@ -6,7 +6,6 @@ knowledge base of Pakistani pathways, and refuses to invent merit lists or fees.
 
 Course: Generative AI in Education - Dr. Sohail Iqbal - NUST SEECS (MS-ITL, Batch 2K25)
 Team: [Name 1 - Reg No], [Name 2 - Reg No], [Name 3 - Reg No]
-Video demo: [to be added after upload]
 
 ---
 
@@ -58,7 +57,7 @@ All systems use the same model, temperature, seed and output-format instruction.
 edunavigator-pk/
   README.md  LICENSE  requirements.txt  .env.example  .gitignore
   app.py                      Streamlit chat UI
-  cli.py                      terminal chat (video demo)
+  cli.py                      terminal chat
   edunavigator/
     config.py                 env loading; model name from GEMINI_MODEL
     normalize.py              Roman Urdu normalization
@@ -75,9 +74,6 @@ edunavigator-pk/
   eval/
     run_eval.py  metrics.py  make_charts.py  make_readme_table.py  rubric_sample.csv
   results/                    results.json, results.csv, charts (generated)
-  slides/
-    build_slides.py           builds EduNavigator_PK_Final.pptx from results.json
-    SLIDE_TEXT.md
   tests/                      pytest suite (runs offline)
   docs/architecture.md
 ```
@@ -128,7 +124,6 @@ https://ai.google.dev/gemini-api/docs/models). The model name is never hardcoded
 | Charts | `python eval/make_charts.py` |
 | Results table | `python eval/make_readme_table.py` |
 | Fill result tokens in README | `python eval/make_readme_table.py --fill README.md` |
-| Slides | `python slides/build_slides.py` |
 
 **Dry-run / cached mode.** With `--dry-run` (or `EDUNAV_DRY_RUN=1`) the API is never called.
 Responses come from the on-disk cache (`cache/`) if a live run has stored them; otherwise a
@@ -257,10 +252,10 @@ Label agreement between annotators: [fill after review].
 
 **Our own work:** problem framing, system and Socratic prompts, Roman Urdu variant
 dictionary, knowledge-base descriptions, test set and labels, retrieval/guardrail/RIASEC
-code, evaluation harness, metrics, slides and video.
+code, evaluation harness and metrics.
 
 **Third-party libraries:** google-genai (Gemini API SDK, Apache-2.0), Streamlit (Apache-2.0),
-python-dotenv (BSD-3-Clause), matplotlib (matplotlib license, BSD-style), python-pptx (MIT),
+python-dotenv (BSD-3-Clause), matplotlib (matplotlib license, BSD-style),
 pytest (MIT).
 
 **Third-party ideas:** Holland's RIASEC model (Holland, 1997); Okapi BM25 ranking
@@ -288,11 +283,7 @@ required by the course policy].
 
 MIT - see [LICENSE](LICENSE).
 
-## 14. Video
-
-YouTube: [to be added after upload]
-
-## 15. Submitted version
+## 14. Submitted version
 
 The submitted commit is tagged `final`:
 

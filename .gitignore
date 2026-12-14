@@ -26,3 +26,8 @@ cache/
 Thumbs.db
 .vscode/
 .idea/
+
+# Presentation and video materials (kept locally, not published)
+slides/
+submission-pack/
+*.pptx

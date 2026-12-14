@@ -1,4 +1,4 @@
-"""Terminal chat with EduNavigator PK (used in the video demo).
+"""Terminal chat with EduNavigator PK.
 
   python cli.py                      # FULL system, live Gemini
   python cli.py --debug              # also show normalization, retrieval, RIASEC, guardrails
